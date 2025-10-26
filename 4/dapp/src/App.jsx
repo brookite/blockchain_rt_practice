@@ -1,0 +1,24 @@
+import { ethers } from 'ethers';
+import './App.css';
+import BalanceReader from './BalanceReader';
+import BlockExplorer from './BlockExplorer';
+import VendingMachine from './VendingMachine';
+import ERC20Token from './ERC20Token'; // Добавь эту строку
+
+const providerUrl = 'https://ethereum-sepolia-rpc.publicnode.com';
+const provider = new ethers.JsonRpcProvider(providerUrl);
+const network = await provider.getNetwork();
+
+function App() {
+  console.log(network);
+  return (
+    <>
+      <BalanceReader provider={provider} />
+      <BlockExplorer provider={provider} />
+      <VendingMachine provider={provider} />
+      <ERC20Token provider={provider} /> {/* Добавь эту строку */}
+    </>
+  );
+}
+
+export default App;

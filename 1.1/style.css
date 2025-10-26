@@ -1,0 +1,54 @@
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+}
+
+.controls {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.controls input {
+    padding: 5px;
+    font-size: 16px;
+}
+
+.controls button {
+    padding: 6px 12px;
+    font-size: 16px;
+    margin-left: 5px;
+    cursor: pointer;
+}
+
+.linked-list {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.node {
+    padding: 10px 20px;
+    background-color: #4CAF50;
+    color: white;
+    border-radius: 5px;
+    position: relative;
+}
+
+.node::after {
+    content: '→';
+    position: absolute;
+    right: -15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-weight: bold;
+    color: black;
+}
+
+.node:last-child::after {
+    content: '';
+}
